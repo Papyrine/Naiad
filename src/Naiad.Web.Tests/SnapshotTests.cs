@@ -145,10 +145,7 @@ public class SnapshotTests
 
         var svg = await page.WaitForSelectorAsync(
             ".preview-content svg[aria-roledescription='pie']",
-            new()
-            {
-                Timeout = 30000
-            });
+            timeout: 30000);
 
         await Assert.That(svg).IsNotNull();
     }
@@ -165,10 +162,7 @@ public class SnapshotTests
 
         var svg = await page.WaitForSelectorAsync(
             ".preview-content svg[aria-roledescription='pie']",
-            new()
-            {
-                Timeout = 30000
-            });
+            timeout: 30000);
 
         await Assert.That(svg).IsNotNull();
     }
@@ -183,10 +177,7 @@ public class SnapshotTests
 
         var download = await page.RunAndWaitForDownloadAsync(
             () => page.ClickAsync(".toolbar-btn[title='Download SVG']"),
-            new()
-            {
-                Timeout = 30000
-            });
+            timeout: 30000);
 
         await Assert.That(download.SuggestedFilename).EndsWith(".svg");
     }
@@ -201,10 +192,7 @@ public class SnapshotTests
 
         var download = await page.RunAndWaitForDownloadAsync(
             () => page.ClickAsync(".toolbar-btn[title='Download PNG']"),
-            new()
-            {
-                Timeout = 30000
-            });
+            timeout: 30000);
 
         await Assert.That(download.SuggestedFilename).EndsWith(".png");
     }
@@ -216,7 +204,7 @@ public class SnapshotTests
     // (Desktop pages are viewport-locked, so they keep the richer Verify(page) png + html capture.)
     static async Task VerifyViewportAsync(IPage page)
     {
-        var screenshot = await page.ScreenshotAsync(new() { FullPage = false });
+        var screenshot = await page.ScreenshotAsync(fullPage: false);
         await Verify(screenshot, "png");
     }
 
@@ -228,16 +216,10 @@ public class SnapshotTests
         await page.WaitForSelectorAsync(".code-editor");
         await page.WaitForSelectorAsync(
             ".preview-content svg",
-            new()
-            {
-                Timeout = 60000
-            });
+            timeout: 60000);
         await page.WaitForLoadStateAsync(
             LoadState.NetworkIdle,
-            new()
-            {
-                Timeout = 120000
-            });
+            timeout: 120000);
         // The theme toggle's label is driven by an async preference load, so wait for it to agree with the
         // active data-theme — otherwise a dark-theme screenshot can catch the pre-flip label.
         await page.WaitForFunctionAsync(
@@ -253,8 +235,8 @@ public class SnapshotTests
         // render; wait for them so the captured HTML/PNG always includes them rather than racing a partial
         // footer. Match on Attached, not the default Visible, since the payload size is display:none at the
         // mobile viewport — it's still in the DOM, which is all we need to know the interop has completed.
-        await page.WaitForSelectorAsync(".footer-size", new() { State = WaitForSelectorState.Attached });
-        await page.WaitForSelectorAsync(".footer-ram", new() { State = WaitForSelectorState.Attached });
+        await page.WaitForSelectorAsync(".footer-size", state: WaitForSelectorState.Attached);
+        await page.WaitForSelectorAsync(".footer-ram", state: WaitForSelectorState.Attached);
     }
 
     static int GetAvailablePort()

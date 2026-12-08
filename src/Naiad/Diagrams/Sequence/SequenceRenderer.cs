@@ -324,7 +324,7 @@ public class SequenceRenderer : IDiagramRenderer<SequenceModel>
                 if (level.Index < level.Elements.Count)
                 {
                     var element = level.Elements[level.Index++];
-                    if (AsBlock(element) is not (var kind, var fill, var sections))
+                    if (AsBlock(element) is not var (kind, fill, sections))
                     {
                         Place(element);
                         continue;

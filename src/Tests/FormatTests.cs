@@ -107,7 +107,7 @@ public class FormatTests
     [Test]
     public async Task SamplesStillParse()
     {
-        var directory = Path.Combine(ProjectFiles.SolutionDirectory, "test-renders");
+        var directory = ProjectFiles.SolutionDirectory + "test-renders";
         var samples = Directory.EnumerateFiles(directory, "*.md")
             .SelectMany(_ => Regex.Matches(File.ReadAllText(_), "```mermaid\r?\n(.*?)```", RegexOptions.Singleline))
             .Select(_ => _.Groups[1].Value)

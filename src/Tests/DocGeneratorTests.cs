@@ -5,7 +5,7 @@
     public async Task Generate()
     {
         var testsDir = ProjectFiles.ProjectDirectory;
-        var outputDir = Path.Combine(ProjectFiles.SolutionDirectory, "test-renders");
+        var outputDir = ProjectFiles.SolutionDirectory + "test-renders";
         Directory.Delete(outputDir, true);
         Directory.CreateDirectory(outputDir);
 
@@ -99,7 +99,7 @@
                 markdown.AppendLine();
             }
 
-            var outputPath = Path.Combine(outputDir, $"{category}.md");
+            var outputPath = outputDir + $"{category}.md";
             await WriteWithLfAsync(outputPath, markdown.ToString());
         }
 
@@ -134,7 +134,7 @@
             }
         }
 
-        var indexPath = Path.Combine(outputDir, "renders.include.md");
+        var indexPath = outputDir + "renders.include.md";
         await WriteWithLfAsync(indexPath, index.ToString());
     }
 

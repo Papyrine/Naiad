@@ -125,6 +125,7 @@ public class LabelEscapingTests
         document.ToXml(builder);
         var svg = builder.ToString();
 
+        // ReSharper disable once ReturnValueOfPureMethodIsNotUsed
         XDocument.Parse(svg);
         await Assert.That(svg).DoesNotContain("<img");
         await Assert.That(svg).Contains("&quot;&gt;&lt;img");
@@ -149,6 +150,7 @@ public class LabelEscapingTests
     {
         var svg = Mermaid.Render(input);
 
+        // ReSharper disable once ReturnValueOfPureMethodIsNotUsed
         XDocument.Parse(svg);
         await Assert.That(svg).DoesNotContain("attacker.invalid").Because(name);
     }
@@ -186,6 +188,7 @@ public class LabelEscapingTests
 
         var svg = Mermaid.Render(input);
 
+        // ReSharper disable once ReturnValueOfPureMethodIsNotUsed
         XDocument.Parse(svg);
         await Assert.That(svg).DoesNotContain(marker).Because(name);
         // The theme's own value stands in for the one ignored.
@@ -238,6 +241,7 @@ public class LabelEscapingTests
     {
         var svg = Mermaid.Render(input);
 
+        // ReSharper disable once ReturnValueOfPureMethodIsNotUsed
         XDocument.Parse(svg);
         await Assert.That(svg).Contains(expected).Because(name);
     }

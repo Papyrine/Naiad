@@ -221,6 +221,7 @@ public class RobustnessTests
     {
         var svg = Mermaid.Render(input);
 
+        // ReSharper disable once ReturnValueOfPureMethodIsNotUsed
         XDocument.Parse(svg);
         await Assert.That(svg).Contains($">{participant}<").Because(name);
     }

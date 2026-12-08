@@ -11,7 +11,7 @@
 /// </remarks>
 public class LayoutLintTests : TestBase
 {
-    static readonly string baselinePath = Path.Combine(ProjectFiles.ProjectDirectory, "LayoutLint", "layout-lint-baseline.txt");
+    static readonly string baselinePath = ProjectFiles.ProjectDirectory + "LayoutLint" + "layout-lint-baseline.txt";
 
     // The folders whose snapshot tests make up the corpus, one for each diagram type the lint covers.
     static readonly string[] corpusFolders = ["Flowchart", "Class", "EntityRelationship", "State"];
@@ -121,7 +121,7 @@ public class LayoutLintTests : TestBase
         var corpus = new List<(string Name, string Input)>();
         foreach (var folder in corpusFolders)
         {
-            var files = Directory.GetFiles(Path.Combine(ProjectFiles.ProjectDirectory, folder), "*Tests.cs")
+            var files = Directory.GetFiles(ProjectFiles.ProjectDirectory + folder, "*Tests.cs")
                 .Order(StringComparer.Ordinal);
             foreach (var file in files)
             {

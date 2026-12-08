@@ -648,7 +648,7 @@ sealed class IndexedNetworkSimplex
                 continue;
             }
 
-            var pointsToHead = (slot >= outFrom) == childIsTail;
+            var pointsToHead = slot >= outFrom == childIsTail;
             var value = pointsToHead ? weight[e] : -weight[e];
             if (isTreeEdge[e])
             {
