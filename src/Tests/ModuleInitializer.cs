@@ -7,6 +7,7 @@ public static partial class ModuleInitializer
     [ModuleInitializer]
     public static void Init()
     {
+        VerifierSettings.AddExtraSettings(_ => _.OmitTrailingIndentSpace = true);
         // Normalize floating point values to 4 decimal places for visual equivalence
         VerifierSettings.AddScrubber(NormalizeFloatingPoint);
         VerifierSettings.UseSsimForPng();

@@ -5,6 +5,7 @@ static class ModuleInitializer
     [ModuleInitializer]
     public static void Initialize()
     {
+        VerifierSettings.AddExtraSettings(_ => _.OmitTrailingIndentSpace = true);
         VerifyPlaywright.Initialize();
         // These tests only ever launch Chromium, so install just that. Initialize(installPlaywright: true)
         // would fetch Chromium, Firefox and WebKit (~300 MB of unused browsers) and trip the Firefox/WebKit
