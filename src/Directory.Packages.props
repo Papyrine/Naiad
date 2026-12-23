@@ -30,6 +30,7 @@
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
     <PackageVersion Include="BlazorBoot" Version="1.0.5" />
     <PackageVersion Include="bunit" Version="2.15.2" />
+    <PackageVersion Include="Verify.AngleSharp" Version="5.1.2" />
     <PackageVersion Include="Verify.Bunit" Version="14.1.0" />
     <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />

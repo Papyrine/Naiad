@@ -28,6 +28,14 @@ static class ModuleInitializer
                 "blazor:elementreference=\"scrubbed\"",
                 RegexOptions.IgnoreCase));
 
+        // Blazor's component markers are comments in the page, but one in the title reads back as text when the
+        // pretty print parses the html, since a title cannot hold a comment. Verify runs this kind of scrubber
+        // before the pretty print, so they are gone by then.
+        VerifierSettings.ScrubReplace("html", "<!--!-->", "");
+
+        // Added before the scrubber below, so runs after it: that one matches the html as captured.
+        HtmlPrettyPrint.All();
+
         // The page-HTML snapshots are compared with Verify.Bunit's AngleSharp markup comparer, which throws
         // NullReferenceException whenever an element's `style` attribute can't be read back as
         // IHtmlElement.Style. A Playwright page capture contains two such cases, so normalise both before the

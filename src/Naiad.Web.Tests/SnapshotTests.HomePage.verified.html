@@ -1,50 +1,133 @@
-﻿<!DOCTYPE html><html lang="en" data-theme="light" style="--blazor-load-percentage: 100%; --blazor-load-percentage-text: &quot;100%&quot;;"><head>
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light" style="--blazor-load-percentage: 100%; --blazor-load-percentage-text: &quot;100%&quot;;">
+  <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
     <base href="/">
     <link rel="icon" type="image/png" href="icon.png">
+    
     <!-- Diagrams that use the fa:fa-* icon shorthand carry their own Font Awesome @import inside the
-         rendered SVG, so no global stylesheet is needed here and the page stays self-contained. -->
+         rendered SVG, so no global stylesheet is needed here and the page stays self-contained. -->     
     <!-- Preload critical resources -->
     <link rel="preload" href="css/app.css" as="style">
     <link rel="preload" href="_framework/blazor.webassembly.js" as="script">
     <link rel="preload" href="js/interop.js" as="script">
     <link rel="stylesheet" href="_content/BlazorBoot/boot.css">
     <link rel="stylesheet" href="css/app.css">
-<!--!--><!--!--><!--!--><title><!--!-->Naiad — Mermaid Diagram Renderer</title><!--!--><!--!--><!--!--></head>
-
-<body>
-    <div id="app"><!--!--><!--!--><!--!--><!--!--><div class="app-shell"><header><!--!--><img class="header-logo" src="icon.png" alt="Naiad logo">
-        <!--!--><div class="header-titles"><h1 tabindex="-1">Naiad</h1>
-            <p>Render Mermaid diagrams to SVG — entirely in your browser, no server round-trip</p></div>
-        <div class="header-actions"><!--!--><a class="header-link" href="https://github.com/Papyrine/Naiad" target="_blank" rel="noopener">GitHub</a>
-            <!--!--><button class="theme-toggle-btn" aria-label="Toggle theme"><!--!--><span class="icon">🌙</span>
-        <!--!--><span class="text"> Dark</span></button></div></header><!--!-->
-
-    <!--!--><!--!--><!--!--><!--!--><!--!-->
-
-<div class="editor-layout"><section class="editor-pane"><div class="pane-header"><!--!--><span class="pane-title">Mermaid</span><a class="doc-link" href="https://mermaid.js.org/syntax/flowchart.html" target="_blank" rel="noopener" title="Open the Mermaid Flowchart syntax reference">Flowchart<!--!--> docs ↗</a><!--!--><span class="pane-spacer"></span>
-            <!--!--><div class="sample-picker"><select class="sample-select" aria-label="Load a sample diagram"><option value=""><!--!-->Load a sample…</option><option value="Flowchart">Flowchart</option><option value="Sequence">Sequence</option><option value="Class">Class</option><option value="State">State</option><option value="Entity Relationship">Entity Relationship</option><option value="User Journey">User Journey</option><option value="Gantt">Gantt</option><option value="Pie">Pie</option><option value="Quadrant">Quadrant</option><option value="Requirement">Requirement</option><option value="Git Graph">Git Graph</option><option value="C4 Context">C4 Context</option><option value="Mindmap">Mindmap</option><option value="Timeline">Timeline</option><option value="Sankey">Sankey</option><option value="XY Chart">XY Chart</option><option value="Block">Block</option><option value="Packet">Packet</option><option value="Kanban">Kanban</option><option value="Architecture">Architecture</option><option value="Radar">Radar</option><option value="Treemap">Treemap</option><option value="Ishikawa">Ishikawa</option><option value="ZenUML">ZenUML</option><option value="Tree View">Tree View</option><option value="Wardley Map">Wardley Map</option><option value="Venn">Venn</option><option value="Swimlane">Swimlane</option><option value="Event Modeling">Event Modeling</option><option value="Use Case">Use Case</option><option value="Cynefin">Cynefin</option><option value="Agent Flow">Agent Flow</option><option value="Railroad">Railroad</option></select></div></div><!--!-->
-        <textarea class="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Mermaid diagram source"></textarea></section><!--!-->
-
-    <section class="preview-pane"><div class="pane-header"><!--!--><span class="pane-title">Preview</span>
-            <span class="pane-spacer"></span>
-            <div class="toolbar"><button class="toolbar-btn" title="Download SVG">SVG</button><!--!-->
-                <button class="toolbar-btn" title="Download PNG">PNG</button></div></div><!--!-->
-        <div class="preview-surface"><div class="preview-content"><!--!--><svg id="naiad"><!-- diagram scrubbed --></svg></div></div><div class="status-bar"><span class="status-item" title="Diagram type"><span class="status-metric">Flowchart</span></span><span class="status-item" title="Diagram size in pixels"><span class="status-metric status-volatile">scrubbed</span></span><span class="status-item" title="Serialized SVG size"><span class="status-metric status-volatile">scrubbed</span></span><!--!-->
-                <span class="status-item" title="Time Naiad took to render the diagram"><!--!-->
-                    Rendered in <span class="status-metric status-volatile">scrubbed</span></span></div></section></div><!--!-->
-
-    <footer><!--!-->
-        Powered by <!--!--><a href="https://github.com/Papyrine/Naiad" target="_blank" rel="noopener">Naiad</a> — a browserless Mermaid renderer for .NET
-        <span class="footer-version">scrubbed</span><span class="footer-size" title="Total app download — compressed over the wire / uncompressed">scrubbed</span><span class="footer-ram" title="Memory the app is using — live .NET heap now / peak WebAssembly heap (never shrinks)">scrubbed</span></footer></div><!--!-->
-        <!--!--></div>
-
+    <title>Naiad — Mermaid Diagram Renderer</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="app-shell">
+        <header>
+          <img class="header-logo" src="icon.png" alt="Naiad logo">
+          <div class="header-titles">
+            <h1 tabindex="-1">Naiad</h1>
+            <p>Render Mermaid diagrams to SVG — entirely in your browser, no server round-trip</p>
+          </div>
+          <div class="header-actions">
+            <a class="header-link" href="https://github.com/Papyrine/Naiad" target="_blank" rel="noopener">GitHub</a>
+            <button class="theme-toggle-btn" aria-label="Toggle theme">
+              <span class="icon">🌙</span>
+              <span class="text">
+                Dark</span>
+            </button>
+          </div>
+        </header>
+        <div class="editor-layout">
+          <section class="editor-pane">
+            <div class="pane-header">
+              <span class="pane-title">Mermaid</span>
+              <a class="doc-link" href="https://mermaid.js.org/syntax/flowchart.html" target="_blank" rel="noopener" title="Open the Mermaid Flowchart syntax reference">Flowchart docs ↗</a>
+              <span class="pane-spacer"></span>
+              <div class="sample-picker">
+                <select class="sample-select" aria-label="Load a sample diagram">
+                  <option value="">Load a sample…</option>
+                  <option value="Flowchart">Flowchart</option>
+                  <option value="Sequence">Sequence</option>
+                  <option value="Class">Class</option>
+                  <option value="State">State</option>
+                  <option value="Entity Relationship">Entity Relationship</option>
+                  <option value="User Journey">User Journey</option>
+                  <option value="Gantt">Gantt</option>
+                  <option value="Pie">Pie</option>
+                  <option value="Quadrant">Quadrant</option>
+                  <option value="Requirement">Requirement</option>
+                  <option value="Git Graph">Git Graph</option>
+                  <option value="C4 Context">C4 Context</option>
+                  <option value="Mindmap">Mindmap</option>
+                  <option value="Timeline">Timeline</option>
+                  <option value="Sankey">Sankey</option>
+                  <option value="XY Chart">XY Chart</option>
+                  <option value="Block">Block</option>
+                  <option value="Packet">Packet</option>
+                  <option value="Kanban">Kanban</option>
+                  <option value="Architecture">Architecture</option>
+                  <option value="Radar">Radar</option>
+                  <option value="Treemap">Treemap</option>
+                  <option value="Ishikawa">Ishikawa</option>
+                  <option value="ZenUML">ZenUML</option>
+                  <option value="Tree View">Tree View</option>
+                  <option value="Wardley Map">Wardley Map</option>
+                  <option value="Venn">Venn</option>
+                  <option value="Swimlane">Swimlane</option>
+                  <option value="Event Modeling">Event Modeling</option>
+                  <option value="Use Case">Use Case</option>
+                  <option value="Cynefin">Cynefin</option>
+                  <option value="Agent Flow">Agent Flow</option>
+                  <option value="Railroad">Railroad</option>
+                </select>
+              </div>
+            </div>
+            <textarea class="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Mermaid diagram source"></textarea>
+          </section>
+          <section class="preview-pane">
+            <div class="pane-header">
+              <span class="pane-title">Preview</span>
+              <span class="pane-spacer"></span>
+              <div class="toolbar">
+                <button class="toolbar-btn" title="Download SVG">SVG</button>
+                <button class="toolbar-btn" title="Download PNG">PNG</button>
+              </div>
+            </div>
+            <div class="preview-surface">
+              <div class="preview-content">
+                <svg id="naiad">
+                  <!-- diagram scrubbed -->
+                </svg>
+              </div>
+            </div>
+            <div class="status-bar">
+              <span class="status-item" title="Diagram type">
+                <span class="status-metric">Flowchart</span>
+              </span>
+              <span class="status-item" title="Diagram size in pixels">
+                <span class="status-metric status-volatile">scrubbed</span>
+              </span>
+              <span class="status-item" title="Serialized SVG size">
+                <span class="status-metric status-volatile">scrubbed</span>
+              </span>
+              <span class="status-item" title="Time Naiad took to render the diagram">
+                Rendered in
+                <span class="status-metric status-volatile">scrubbed</span>
+              </span>
+            </div>
+          </section>
+        </div>
+        <footer>
+          Powered by
+          <a href="https://github.com/Papyrine/Naiad" target="_blank" rel="noopener">Naiad</a>
+          — a browserless Mermaid renderer for .NET
+          <span class="footer-version">scrubbed</span>
+          <span class="footer-size" title="Total app download — compressed over the wire / uncompressed">scrubbed</span>
+          <span class="footer-ram" title="Memory the app is using — live .NET heap now / peak WebAssembly heap (never shrinks)">scrubbed</span>
+        </footer>
+      </div>
+    </div>
     <div id="blazor-error-ui">
-        An unhandled error has occurred.
-        <a href="" class="reload">Reload</a>
-        <a class="dismiss">X</a>
+      An unhandled error has occurred.
+      <a href="" class="reload">Reload</a>
+      <a class="dismiss">X</a>
     </div>
     <script src="_framework/blazor.webassembly.js" autostart="false"></script>
     <script src="js/interop.js"></script>
@@ -53,8 +136,7 @@
     <script>
         window.themeManager.initializeTheme();
         BlazorBoot.start({ name: 'Naiad' });
+    
     </script>
-
-
-
-</body></html>
+  </body>
+</html>

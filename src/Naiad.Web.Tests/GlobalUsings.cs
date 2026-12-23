@@ -16,4 +16,5 @@ global using Bunit;
 global using TUnit.Core;
 global using TUnit.Assertions;
 global using TUnit.Assertions.Extensions;
+global using VerifyTests.AngleSharp;
 global using static VerifyTUnit.Verifier;
