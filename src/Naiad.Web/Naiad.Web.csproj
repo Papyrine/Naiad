@@ -7,6 +7,10 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <BlazorEnableTimeZoneSupport>false</BlazorEnableTimeZoneSupport>
     <UseNativeHttpHandler>true</UseNativeHttpHandler>
+    <!-- index.html's placeholders are filled in by the build: a preload link for each script the runtime
+         starts with (dotnet.js, which the SDK marks, and the three BlazorBoot marks), the import map, and
+         the name blazor.webassembly.js is published under. -->
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
