@@ -109,7 +109,7 @@ static class ModuleInitializer
     static void ScrubBuildOutput(INodeList nodes)
     {
         // materialized since removing a node mutates the tree being walked
-        foreach (var link in nodes.QuerySelectorAll("link[rel=modulepreload]").ToList())
+        foreach (var link in nodes.QuerySelectorAll("link[rel=modulepreload][href^=http]").ToList())
         {
             link.Remove();
         }

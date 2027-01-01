@@ -11,11 +11,13 @@
          rendered SVG, so no global stylesheet is needed here and the page stays self-contained. -->
     <!-- Preload critical resources -->
     <link rel="preload" href="css/app.css" as="style" />
+    <!-- Filled in by the build. The link becomes one for each script the runtime starts with, as a module,
+         which it has to be below the import map for. -->
+    <script type="importmap"></script>
     <link rel="preload" id="webassembly" />
     <link rel="preload" href="js/interop.js" as="script" />
     <link rel="stylesheet" href="_content/BlazorBoot/boot.css" />
     <link rel="stylesheet" href="css/app.css" />
-    <script type="importmap"></script>
 </head>
 
 <body>
