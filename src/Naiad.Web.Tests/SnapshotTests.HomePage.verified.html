@@ -10,14 +10,17 @@
          rendered SVG, so no global stylesheet is needed here and the page stays self-contained. -->     
     <!-- Preload critical resources -->
     <link rel="preload" href="css/app.css" as="style">
-    <link href="_framework/dotnet.{fingerprint}.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-scrubbed">
-    <link href="_content/BlazorBoot/BlazorBoot.{fingerprint}.lib.module.js" rel="preload" as="script" crossorigin="anonymous" integrity="sha256-scrubbed">
-    <link href="_framework/dotnet.native.{fingerprint}.js" rel="preload" as="script" crossorigin="anonymous" integrity="sha256-scrubbed">
-    <link href="_framework/dotnet.runtime.{fingerprint}.js" rel="preload" as="script" crossorigin="anonymous" integrity="sha256-scrubbed">
+    
+    <!-- Filled in by the build. The link becomes one for each script the runtime starts with, as a module,
+         which it has to be below the import map for. -->
+    <script type="importmap">scrubbed</script>
+    <link href="_framework/dotnet.{fingerprint}.js" rel="modulepreload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-scrubbed">
+    <link href="_content/BlazorBoot/BlazorBoot.{fingerprint}.lib.module.js" rel="modulepreload" as="script" crossorigin="anonymous" integrity="sha256-scrubbed">
+    <link href="_framework/dotnet.native.{fingerprint}.js" rel="modulepreload" as="script" crossorigin="anonymous" integrity="sha256-scrubbed">
+    <link href="_framework/dotnet.runtime.{fingerprint}.js" rel="modulepreload" as="script" crossorigin="anonymous" integrity="sha256-scrubbed">
     <link rel="preload" href="js/interop.js" as="script">
     <link rel="stylesheet" href="_content/BlazorBoot/boot.css">
     <link rel="stylesheet" href="css/app.css">
-    <script type="importmap">scrubbed</script>
     <title>Naiad — Mermaid Diagram Renderer</title>
   </head>
   <body>

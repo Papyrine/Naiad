@@ -28,7 +28,7 @@
     <PackageVersion Include="Verify" Version="33.10.0" />
     <!-- Naiad.Web (Blazor WebAssembly) and its bUnit + Playwright test project -->
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
-    <PackageVersion Include="BlazorBoot" Version="1.3.0" />
+    <PackageVersion Include="BlazorBoot" Version="1.3.1" />
     <PackageVersion Include="bunit" Version="2.16.3" />
     <PackageVersion Include="Verify.AngleSharp" Version="6.0.0" />
     <PackageVersion Include="Verify.Bunit" Version="14.1.0" />
